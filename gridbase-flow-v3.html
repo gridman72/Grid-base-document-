@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+    background: #F5F4F0;
+    padding: 56px 48px 72px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1A1A1A;
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
+  }
+
+  .header p {
+    font-size: 13px;
+    color: #999;
+    font-weight: 300;
+  }
+
+  /* ─── FLOW ─── */
+  .flow-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 40px;
+  }
+
+  .step {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 52px;
+    flex-shrink: 0;
+  }
+
+  .step-num {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #1A1A1A;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .step-line {
+    width: 2px;
+    flex: 1;
+    background: #DDD9D2;
+    margin: 8px 0;
+    min-height: 32px;
+  }
+
+  .step-card {
+    flex: 1;
+    background: #fff;
+    border-radius: 16px;
+    padding: 26px 30px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 12px rgba(0,0,0,0.05);
+  }
+
+  .step-card.dark {
+    background: #1A1A1A;
+  }
+
+  .step-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .step-icon { font-size: 24px; line-height: 1; }
+
+  .step-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1A1A1A;
+    letter-spacing: -0.01em;
+  }
+
+  .step-card.dark .step-title { color: #F0EDE8; }
+
+  .step-desc {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.75;
+  }
+
+  .step-card.dark .step-desc { color: #888; }
+
+  .step-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .step-tag {
+    background: #2A2A2A;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #aaa;
+  }
+
+  /* ─── GRID ADS ─── */
+  .ads-callout {
+    background: #FFF8EC;
+    border: 1.5px solid #F0C060;
+    border-radius: 14px;
+    padding: 18px 26px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 48px;
+  }
+
+  .ads-badge {
+    background: #F0C060;
+    color: #7A4A00;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 6px;
+    padding: 5px 12px;
+    white-space: nowrap;
+  }
+
+  .ads-text {
+    font-size: 13px;
+    color: #7A5800;
+  }
+
+  /* ─── BLOCK LABEL ─── */
+  .block-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #bbb;
+    margin-bottom: 20px;
+  }
+
+  /* ─── MERITS ─── */
+  .merits-wrap { margin-bottom: 48px; }
+
+  .merits-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .merit {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px 24px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    box-shadow: 0 1px 10px rgba(0,0,0,0.04);
+  }
+
+  .merit-bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1A1A1A;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .merit-head {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1A1A1A;
+    margin-bottom: 5px;
+  }
+
+  .merit-note {
+    font-size: 12px;
+    color: #999;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ─── ROADMAP ─── */
+  .roadmap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .roadmap-item {
+    background: #1A1A1A;
+    border-radius: 14px;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .roadmap-phase {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #555;
+    text-transform: uppercase;
+    min-width: 52px;
+  }
+
+  .roadmap-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #F0EDE8;
+    flex: 1;
+  }
+
+  .roadmap-sub {
+    font-size: 11px;
+    color: #555;
+    font-weight: 300;
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <p class="eyebrow">GRIDMAN株式会社</p>
+  <h1>GRID BASE</h1>
+  <p>GCC向け 物流・販売支援プラットフォーム</p>
+</div>
+
+<!-- FLOW -->
+<div class="flow-wrap">
+
+  <div class="step">
+    <div class="step-left">
+      <div class="step-num">1</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-card">
+      <div class="step-card-header">
+        <span class="step-icon">🇯🇵</span>
+        <span class="step-title">日本企業が商品を発送</span>
+      </div>
+      <p class="step-desc">Gridbase利用ユーザー（日本企業）が、販売したい商品をバーレーンの現地倉庫へ送る。現地在庫として保管。</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-left">
+      <div class="step-num">2</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-card dark">
+      <div class="step-card-header">
+        <span class="step-icon">🏭</span>
+        <span class="step-title">バーレーン現地倉庫で管理</span>
+      </div>
+      <p class="step-desc">GRIDMANが現地オペレーションを代行。日本語ダッシュボードで在庫・配送・通関をすべて管理できる。</p>
+      <div class="step-tags">
+        <span class="step-tag">日本語ダッシュボード</span>
+        <span class="step-tag">在庫管理</span>
+        <span class="step-tag">配送トラッキング</span>
+        <span class="step-tag">通関サポート</span>
+        <span class="step-tag">現地オペレーター連携</span>
+        <span class="step-tag">諸関税・決済</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-left">
+      <div class="step-num">3</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step-card">
+      <div class="step-card-header">
+        <span class="step-icon">🛒</span>
+        <span class="step-title">ECサイト経由で販売</span>
+      </div>
+      <p class="step-desc">倉庫在庫をECサイトと連携し、GCC市場向けに販売。自社ECの構築にも対応。</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-left">
+      <div class="step-num">4</div>
+    </div>
+    <div class="step-card">
+      <div class="step-card-header">
+        <span class="step-icon">👤</span>
+        <span class="step-title">GCCのエンドユーザーへ届く</span>
+      </div>
+      <p class="step-desc">バーレーンを起点に、GCC 6ヶ国のエンドユーザーへBtoC配送。</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- GRID ADS -->
+<div class="ads-callout">
+  <span class="ads-badge">Grid Ads</span>
+  <span class="ads-text">SNS広告・PRサポートをオプションで追加可能。販売促進から認知拡大まで一貫対応。</span>
+</div>
+
+<!-- MERITS -->
+<div class="merits-wrap">
+  <p class="block-label">選ばれる理由</p>
+  <div class="merits-list">
+    <div class="merit">
+      <div class="merit-bullet"></div>
+      <div>
+        <div class="merit-head">小ロットから始められる</div>
+        <div class="merit-note">初期在庫リスクを最小化。スモールスタートで中東市場に参入できる。</div>
+      </div>
+    </div>
+    <div class="merit">
+      <div class="merit-bullet"></div>
+      <div>
+        <div class="merit-head">テスト販売に最適</div>
+        <div class="merit-note">現地法人不要。GCC市場の反応を低コストで検証できる。</div>
+      </div>
+    </div>
+    <div class="merit">
+      <div class="merit-bullet"></div>
+      <div>
+        <div class="merit-head">売れたらスケールできる</div>
+        <div class="merit-note">需要に応じて在庫・拠点・サービスを柔軟に拡張。</div>
+      </div>
+    </div>
+    <div class="merit">
+      <div class="merit-bullet"></div>
+      <div>
+        <div class="merit-head">広告・戦略もワンストップ</div>
+        <div class="merit-note">SNS広告・マーケティング・コンサルをオプションで追加可能。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div>
+  <p class="block-label">今後のロードマップ</p>
+  <div class="roadmap-list">
+    <div class="roadmap-item">
+      <span class="roadmap-phase">Phase 1</span>
+      <span class="roadmap-title">Grid Base 機能拡張</span>
+      <span class="roadmap-sub">シンプルな機能から順次追加</span>
+    </div>
+    <div class="roadmap-item">
+      <span class="roadmap-phase">Phase 2</span>
+      <span class="roadmap-title">ポータル Web サイト構築</span>
+      <span class="roadmap-sub">お客様向けマーケットプレイス</span>
+    </div>
+    <div class="roadmap-item">
+      <span class="roadmap-phase">Phase 3</span>
+      <span class="roadmap-title">サウジアラビアに倉庫展開</span>
+      <span class="roadmap-sub">GCC全域カバレッジへ</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
